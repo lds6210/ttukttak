@@ -6,7 +6,7 @@ const getSpawner = require('../spawn/index.js');
 const engines = require('../engines/index.js');
 
 /**
- * `mdoffice run "<task>" [--vault <path>] [--engine <name>] [--cmd <override>]`
+ * `ttukttak run "<task>" [--vault <path>] [--engine <name>] [--cmd <override>]`
  *
  * v0.1 behavior:
  *   1. Resolve the vault path (default: ./vault).
@@ -17,42 +17,42 @@ const engines = require('../engines/index.js');
  *
  * The Chief reads vault/CLAUDE.md as its system prompt. Specialists are
  * defined in vault/.claude/agents/*.md and invoked by the Chief via the
- * Task tool. mdoffice does not call the LLM directly.
+ * Task tool. ttukttak does not call the LLM directly.
  */
 module.exports = function run(args) {
   const opts = parseArgs(args);
   if (opts.help) { printRunHelp(); process.exit(0); }
 
   if (!opts.task) {
-    console.error('mdoffice run: missing task.');
-    console.error('  usage: mdoffice run "<task>" [--vault <path>] [--engine <name>]');
+    console.error('ttukttak run: missing task.');
+    console.error('  usage: ttukttak run "<task>" [--vault <path>] [--engine <name>]');
     process.exit(1);
   }
 
   const vaultPath = path.resolve(opts.vault || 'vault');
   if (!fs.existsSync(vaultPath)) {
-    console.error(`mdoffice run: vault not found at ${vaultPath}`);
-    console.error("  run 'mdoffice init' to create one, or pass --vault <path>.");
+    console.error(`ttukttak run: vault not found at ${vaultPath}`);
+    console.error("  run 'ttukttak init' to create one, or pass --vault <path>.");
     process.exit(1);
   }
 
   const instructionsPath = path.join(vaultPath, '00_ceo', 'instructions.md');
   if (!fs.existsSync(instructionsPath)) {
-    console.error(`mdoffice run: ${instructionsPath} is missing.`);
-    console.error('  this vault may be from an older mdoffice version. Re-init it.');
+    console.error(`ttukttak run: ${instructionsPath} is missing.`);
+    console.error('  this vault may be from an older ttukttak version. Re-init it.');
     process.exit(1);
   }
 
   const engine = engines.get(opts.engine || 'claude-code');
   if (!engine) {
-    console.error(`mdoffice run: unknown engine '${opts.engine}'.`);
+    console.error(`ttukttak run: unknown engine '${opts.engine}'.`);
     console.error(`  available: ${engines.list().join(', ')}`);
     process.exit(1);
   }
 
   const check = engine.check();
   if (!check.ok) {
-    console.error(`mdoffice run: ${engine.displayName} not available.`);
+    console.error(`ttukttak run: ${engine.displayName} not available.`);
     console.error(`  ${check.reason}`);
     if (check.install) console.error(`  install: ${check.install}`);
     process.exit(2);
@@ -86,7 +86,7 @@ function parseArgs(args) {
     else if (a === '--cmd') opts.cmdOverride = args[++i];
     else if (a === '--help' || a === '-h') opts.help = true;
     else if (!opts.task) opts.task = a;
-    else { console.error(`mdoffice run: unexpected argument '${a}'`); process.exit(1); }
+    else { console.error(`ttukttak run: unexpected argument '${a}'`); process.exit(1); }
   }
   return opts;
 }
@@ -98,10 +98,10 @@ function appendDirective(filePath, task) {
 }
 
 function printRunHelp() {
-  console.log(`mdoffice run — spawn the Chief pane and queue a directive
+  console.log(`ttukttak run — spawn the Chief pane and queue a directive
 
 usage:
-  mdoffice run "<task>" [options]
+  ttukttak run "<task>" [options]
 
 options:
   --vault <path>    path to the vault (default: ./vault)
@@ -110,7 +110,7 @@ options:
   --help            show this help
 
 example:
-  mdoffice run "결제 모듈 어떻게 설계할지 정리 좀 도와줘"
-  mdoffice run "이 spec 인터랙티브 프로토타입으로 뽑아줘" --vault ./my-project
+  ttukttak run "결제 모듈 어떻게 설계할지 정리 좀 도와줘"
+  ttukttak run "이 spec 인터랙티브 프로토타입으로 뽑아줘" --vault ./my-project
 `);
 }

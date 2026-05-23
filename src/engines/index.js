@@ -3,7 +3,7 @@
 /**
  * Engine registry.
  *
- * mdoffice's bet: the AI CLI engine (Claude Code today; Codex / Gemini /
+ * ttukttak's bet: the AI CLI engine (Claude Code today; Codex / Gemini /
  * something else tomorrow) is a swappable part. The vault is the user's
  * asset. Engines are how that asset reaches an LLM.
  *

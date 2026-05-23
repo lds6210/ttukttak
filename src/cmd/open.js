@@ -5,7 +5,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 
 /**
- * `mdoffice open [vault-path]`
+ * `ttukttak open [vault-path]`
  *
  * Opens the vault in Obsidian via the `obsidian://open?path=<...>` URI.
  * The OS routes the URI to Obsidian if installed; if not, the user sees
@@ -19,8 +19,8 @@ module.exports = function open(args) {
 
   const vaultPath = path.resolve(opts.vault || 'vault');
   if (!fs.existsSync(vaultPath)) {
-    console.error(`mdoffice open: vault not found at ${vaultPath}`);
-    console.error("  run 'mdoffice init' first, or pass the vault path explicitly.");
+    console.error(`ttukttak open: vault not found at ${vaultPath}`);
+    console.error("  run 'ttukttak init' first, or pass the vault path explicitly.");
     process.exit(1);
   }
 
@@ -30,7 +30,7 @@ module.exports = function open(args) {
 
   const opened = openUri(uri);
   if (!opened) {
-    console.error('mdoffice open: could not invoke the OS URI handler.');
+    console.error('ttukttak open: could not invoke the OS URI handler.');
     console.error(`  manually open this URI: ${uri}`);
     console.error('  if Obsidian is not installed, get it at https://obsidian.md');
     process.exit(2);
@@ -82,10 +82,10 @@ function parseArgs(args) {
 }
 
 function printOpenHelp() {
-  console.log(`mdoffice open — open the vault in Obsidian
+  console.log(`ttukttak open — open the vault in Obsidian
 
 usage:
-  mdoffice open [vault-path]
+  ttukttak open [vault-path]
 
 If Obsidian isn't installed, the OS will show its standard "no app" dialog.
 Get Obsidian at https://obsidian.md (free for personal use).

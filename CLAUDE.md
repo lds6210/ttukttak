@@ -1,4 +1,4 @@
-# mdoffice — Claude Code development rules
+# ttukttak — Claude Code development rules
 
 These rules govern how Claude (and any other contributor) develops this tool. Claude Code reads this file automatically and applies the rules to every action in this repo.
 
@@ -19,9 +19,9 @@ These rules govern how Claude (and any other contributor) develops this tool. Cl
 ## 3. v0.1 scope discipline
 
 Ships in v0.1:
-- `mdoffice init` — vault scaffold
-- `mdoffice run "<task>"` — one-shot office with Chief + 2 specialists (backend, frontend)
-- `mdoffice serve` — always-on daemon mode
+- `ttukttak init` — vault scaffold
+- `ttukttak run "<task>"` — one-shot office with Chief + 2 specialists (backend, frontend)
+- `ttukttak serve` — always-on daemon mode
 - Asset accumulation (`50_assets/` promotion)
 - Result-first surfacing (Chief writes report highlights)
 - **Cross-platform: Windows (`wt`) AND macOS (iTerm2 / Terminal.app)**
@@ -67,12 +67,12 @@ The tool MUST run on Windows AND macOS from v0.1.
 - Anything containing the user's real project content
 - The user's Obsidian vault content — **lives in the user's Obsidian folder, NEVER mirrored to this repo**
 
-**Vault location rule (added 2026-05-22 after a near-miss):** dogfood / test vaults should live OUTSIDE this repo. Prefer `C:/workspace/mdoffice-vaults/<name>/` or similar. If a vault must live inside the repo for some reason, add its exact name to `.gitignore` BEFORE the first `git add`. The maintainer once let `real-test/` slip into a commit; templates only, no harm, but don't repeat.
+**Vault location rule (added 2026-05-22 after a near-miss):** dogfood / test vaults should live OUTSIDE this repo. Prefer `C:/workspace/ttukttak-vaults/<name>/` or similar. If a vault must live inside the repo for some reason, add its exact name to `.gitignore` BEFORE the first `git add`. The maintainer once let `real-test/` slip into a commit; templates only, no harm, but don't repeat.
 
 **LIVES IN USER'S OBSIDIAN VAULT** (separate from this repo):
-- `Obsidian Vault/mdoffice/` — the user's writable workspace for thinking about this project: rules mirror, progress journal, brainstorms, decisions.
+- `Obsidian Vault/ttukttak/` — the user's writable workspace for thinking about this project: rules mirror, progress journal, brainstorms, decisions.
 - This is the user's surface. Git-versioned separately by the user if they want.
-- Claude updates files in this folder when the user asks, but does NOT commit them to the mdoffice repo.
+- Claude updates files in this folder when the user asks, but does NOT commit them to the ttukttak repo.
 
 If you're about to add a file and you're unsure which category it belongs to: ask.
 

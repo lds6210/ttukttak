@@ -29,7 +29,7 @@ module.exports = function spawnOffice({ vaultPath, command }) {
     '  activate',
     '  set newWindow to (create window with default profile)',
     '  tell current session of current tab of newWindow',
-    '    set name to "mdoffice — chief"',
+    '    set name to "ttukttak — chief"',
     `    write text "cd ${q(vaultPath)} && ${cmd}"`,
     '  end tell',
     'end tell',
@@ -40,7 +40,7 @@ module.exports = function spawnOffice({ vaultPath, command }) {
     stdio: 'ignore',
   });
   child.on('error', (err) => {
-    console.error(`mdoffice: failed to spawn osascript: ${err.message}`);
+    console.error(`ttukttak: failed to spawn osascript: ${err.message}`);
     console.error('  is iTerm2 installed and accessible to AppleScript?');
   });
   child.unref();

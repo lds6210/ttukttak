@@ -18,20 +18,20 @@ module.exports = function init(args) {
   const engineName = opts.engine || 'claude-code';
   const engine = engines.get(engineName);
   if (!engine) {
-    console.error(`mdoffice init: unknown engine '${engineName}'.`);
+    console.error(`ttukttak init: unknown engine '${engineName}'.`);
     console.error(`  available engines: ${engines.list().join(', ')}`);
     process.exit(1);
   }
 
   if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
-    console.error(`mdoffice init: ${target} already exists and is not empty.`);
+    console.error(`ttukttak init: ${target} already exists and is not empty.`);
     console.error('');
     console.error('  if it is an old / stale vault, delete it first and re-run:');
     console.error(`    rm -rf "${target}"   (or delete the folder in your file manager)`);
     console.error('');
     console.error('  if it is a working vault, you do not need to init again — just run:');
-    console.error(`    mdoffice serve "${path.relative(process.cwd(), target) || target}"`);
-    console.error(`    mdoffice open "${path.relative(process.cwd(), target) || target}"`);
+    console.error(`    ttukttak serve "${path.relative(process.cwd(), target) || target}"`);
+    console.error(`    ttukttak open "${path.relative(process.cwd(), target) || target}"`);
     process.exit(1);
   }
 
@@ -56,11 +56,11 @@ module.exports = function init(args) {
   console.log('next steps:');
   console.log(`  1. drop your spec (if any) into  ${path.join(target, '00_ceo', 'spec', '')}`);
   console.log(`  2. write a fuzzy directive in    ${path.join(target, '00_ceo', 'instructions.md')}`);
-  console.log(`  3. run  mdoffice serve ${path.relative(process.cwd(), target) || target}`);
+  console.log(`  3. run  ttukttak serve ${path.relative(process.cwd(), target) || target}`);
   console.log('');
   console.log('open in Obsidian (recommended):');
   console.log(`  ${obsidianUriFor(target)}`);
-  console.log(`  or run: mdoffice open ${path.relative(process.cwd(), target) || target}`);
+  console.log(`  or run: ttukttak open ${path.relative(process.cwd(), target) || target}`);
 
   if (opts.openObsidian) {
     console.log('');
@@ -82,10 +82,10 @@ function parseArgs(args) {
 }
 
 function printInitHelp() {
-  console.log(`mdoffice init — scaffold a new vault
+  console.log(`ttukttak init — scaffold a new vault
 
 usage:
-  mdoffice init [path] [options]
+  ttukttak init [path] [options]
 
 options:
   --engine <name>   AI engine to scaffold for (default: claude-code)
@@ -94,8 +94,8 @@ options:
   --help            show this help
 
 example:
-  mdoffice init my-project-vault
-  mdoffice init my-project-vault --obsidian
+  ttukttak init my-project-vault
+  ttukttak init my-project-vault --obsidian
 `);
 }
 

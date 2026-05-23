@@ -5,7 +5,7 @@ const { spawnSync } = require('child_process');
 /**
  * Engine adapter for Claude Code.
  *
- * mdoffice doesn't call Claude itself — it spawns the user's installed
+ * ttukttak doesn't call Claude itself — it spawns the user's installed
  * `claude` CLI in the vault directory. Claude Code then reads the vault's
  * CLAUDE.md as its system prompt and uses .claude/agents/*.md as
  * sub-agent definitions. The adapter's job is:

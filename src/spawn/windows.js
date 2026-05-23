@@ -22,7 +22,7 @@ module.exports = function spawnOffice({ vaultPath, command }) {
 
   const args = [
     '-w', '0',
-    'new-tab', '-d', vaultPath, '--title', 'mdoffice — chief', 'cmd', '/K', cmd,
+    'new-tab', '-d', vaultPath, '--title', 'ttukttak — chief', 'cmd', '/K', cmd,
   ];
 
   const child = spawn('wt', args, {
@@ -31,7 +31,7 @@ module.exports = function spawnOffice({ vaultPath, command }) {
     windowsHide: false,
   });
   child.on('error', (err) => {
-    console.error(`mdoffice: failed to spawn 'wt': ${err.message}`);
+    console.error(`ttukttak: failed to spawn 'wt': ${err.message}`);
     console.error("  is Windows Terminal installed and on PATH?");
     console.error('  install: https://aka.ms/terminal');
   });

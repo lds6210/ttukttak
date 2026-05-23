@@ -6,7 +6,7 @@ const getSpawner = require('../spawn/index.js');
 const engines = require('../engines/index.js');
 
 /**
- * `mdoffice serve [vault] [--engine <name>] [--quiet]`
+ * `ttukttak serve [vault] [--engine <name>] [--quiet]`
  *
  * Primary v0.1 operation mode. Spawns the Chief pane and stays alive watching
  * the vault for changes (purely for the user's host-shell visibility — the
@@ -20,21 +20,21 @@ module.exports = function serve(args) {
 
   const vaultPath = path.resolve(opts.vault || 'vault');
   if (!fs.existsSync(vaultPath)) {
-    console.error(`mdoffice serve: vault not found at ${vaultPath}`);
-    console.error("  run 'mdoffice init' to create one, or pass the vault path.");
+    console.error(`ttukttak serve: vault not found at ${vaultPath}`);
+    console.error("  run 'ttukttak init' to create one, or pass the vault path.");
     process.exit(1);
   }
 
   const engine = engines.get(opts.engine || 'claude-code');
   if (!engine) {
-    console.error(`mdoffice serve: unknown engine '${opts.engine}'.`);
+    console.error(`ttukttak serve: unknown engine '${opts.engine}'.`);
     console.error(`  available: ${engines.list().join(', ')}`);
     process.exit(1);
   }
 
   const check = engine.check();
   if (!check.ok) {
-    console.error(`mdoffice serve: ${engine.displayName} not available.`);
+    console.error(`ttukttak serve: ${engine.displayName} not available.`);
     console.error(`  ${check.reason}`);
     if (check.install) console.error(`  install: ${check.install}`);
     process.exit(2);
@@ -74,7 +74,7 @@ function startWatcher(vaultPath, quiet) {
       console.log(`[${ts}] ${eventType.padEnd(7)} ${norm}`);
     });
   } catch (err) {
-    console.error(`mdoffice serve: cannot watch vault: ${err.message}`);
+    console.error(`ttukttak serve: cannot watch vault: ${err.message}`);
     console.error("  recursive fs.watch may not be supported on this platform.");
     console.error("  the Chief pane is running; you can ignore this and use the");
     console.error("  vault from Obsidian/VS Code directly.");
@@ -115,10 +115,10 @@ function parseArgs(args) {
 }
 
 function printServeHelp() {
-  console.log(`mdoffice serve — keep the office running, watch the vault
+  console.log(`ttukttak serve — keep the office running, watch the vault
 
 usage:
-  mdoffice serve [vault] [options]
+  ttukttak serve [vault] [options]
 
 options:
   --engine <name>   AI engine (default: claude-code, available: ${engines.list().join(', ')})
@@ -128,7 +128,7 @@ options:
   --help            show this help
 
 example:
-  mdoffice serve my-project-vault
-  mdoffice serve --vault my-project-vault --quiet
+  ttukttak serve my-project-vault
+  ttukttak serve --vault my-project-vault --quiet
 `);
 }

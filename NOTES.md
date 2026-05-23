@@ -1,14 +1,14 @@
-# mdoffice — Working Notes (WIP)
+# ttukttak — Working Notes (WIP)
 
 Personal working notes. Pre-public — not curated for end users.
 
 ## The thesis (one sentence)
 
-**Development ends when you know the spec.** mdoffice is the tool for getting to that point. For a backend engineer specifically, it's the way to reclaim spec authorship from "the Figma already decided that" — by producing an interactive HTML prototype of your own structural choices *before* the designer touches it.
+**Development ends when you know the spec.** ttukttak is the tool for getting to that point. For a backend engineer specifically, it's the way to reclaim spec authorship from "the Figma already decided that" — by producing an interactive HTML prototype of your own structural choices *before* the designer touches it.
 
 ## v0.1 use case (the narrowest definition)
 
-> A backend engineer drops a spec → mdoffice produces a single self-contained HTML prototype the engineer can click through, see "which button calls which API," and hand to the designer/PM as "make this beautiful."
+> A backend engineer drops a spec → ttukttak produces a single self-contained HTML prototype the engineer can click through, see "which button calls which API," and hand to the designer/PM as "make this beautiful."
 
 That's it. No code generation. No autonomous loop. No multi-engine. No 10-role roster.
 
@@ -24,24 +24,24 @@ The user doesn't interrupt agents mid-flight; they read what the office produced
 ### 2. Specialists exist to *surface unknowns*, not write code
 LLMs don't lack the ability to write `POST /charge` — they lack knowing what the user wants. The bottleneck is decisions, not implementation. Specialist outputs are decision tables, trade-off lists, and structured questions. Code is downstream.
 
-### 3. mdoffice doesn't call Claude — it spawns the engine
-mdoffice CLI is ~few hundred lines. Its actual job: scaffold a vault, spawn the user's installed AI CLI (`claude`) in the vault directory. The engine does the LLM work. mdoffice's real assets are the **markdown templates** (`CLAUDE.md`, sub-agent prompts, vault structure) — not the JavaScript.
+### 3. ttukttak doesn't call Claude — it spawns the engine
+ttukttak CLI is ~few hundred lines. Its actual job: scaffold a vault, spawn the user's installed AI CLI (`claude`) in the vault directory. The engine does the LLM work. ttukttak's real assets are the **markdown templates** (`CLAUDE.md`, sub-agent prompts, vault structure) — not the JavaScript.
 
 ### 4. The engine is a swappable adapter
-Since mdoffice doesn't call the LLM directly, the engine is just a CLI with a system-prompt convention. Claude Code uses `CLAUDE.md`; Codex CLI uses `AGENTS.md`; Gemini CLI has its own. mdoffice's `src/engines/<name>.js` adapter handles the per-engine glue. **The user-facing folder structure (`00_ceo/`, `10_chief/`, `20_team/`) is identical regardless of engine.** Vault is the asset; engine is the part.
+Since ttukttak doesn't call the LLM directly, the engine is just a CLI with a system-prompt convention. Claude Code uses `CLAUDE.md`; Codex CLI uses `AGENTS.md`; Gemini CLI has its own. ttukttak's `src/engines/<name>.js` adapter handles the per-engine glue. **The user-facing folder structure (`00_ceo/`, `10_chief/`, `20_team/`) is identical regardless of engine.** Vault is the asset; engine is the part.
 
 This recasts "Claude Code lock-in" from a risk into a deliberate v0.1 choice: ship the first adapter, prove the patterns, then add adapters.
 
 ### 5. Vault-as-benchmark (the v0.2+ trick)
-Once there are multiple engines, the same vault + same directive can run on different engines in parallel. Each engine produces its own `runs/<engine>/` subtree of outputs. mdoffice can then generate a side-by-side comparison report.
+Once there are multiple engines, the same vault + same directive can run on different engines in parallel. Each engine produces its own `runs/<engine>/` subtree of outputs. ttukttak can then generate a side-by-side comparison report.
 
-This is fundamentally different from standard LLM benchmarks (HumanEval, MMLU): it benchmarks on **the user's actual work**, not synthetic tests. Sends the answer to "which model is better for my domain?" from twitter discourse to "open mdoffice, compare." This is mdoffice's permanent moat against Claude Code-locked tools.
+This is fundamentally different from standard LLM benchmarks (HumanEval, MMLU): it benchmarks on **the user's actual work**, not synthetic tests. Sends the answer to "which model is better for my domain?" from twitter discourse to "open ttukttak, compare." This is ttukttak's permanent moat against Claude Code-locked tools.
 
 v0.1 ships single-engine. The architecture leaves multi-engine open (vault layout supports `runs/<engine>/` subtrees in v0.2, engine adapter abstraction is in place from day one).
 
 ## The longer arc (the user's vision)
 
-The user (lds6210) frames mdoffice as the first step in a longer ladder:
+The user (lds6210) frames ttukttak as the first step in a longer ladder:
 
 - **v0.1:** Human writes directives. AI surfaces unknowns. Human answers. Spec emerges in the vault.
 - **v0.2–v0.3:** Specialist roster fills out, multi-engine parallel, hybrid asset promotion. Still human-driven directives.
@@ -69,14 +69,14 @@ The Claude Code multi-agent landscape:
 | llm-wiki-kit             | 8      | Obsidian vault + agent skills (closest concept)                       |
 | CrewAI                   | n/a    | Python library + visual builder (code-defined agents)                 |
 
-**mdoffice's permanent moats** (things others can't easily copy):
+**ttukttak's permanent moats** (things others can't easily copy):
 
 - **Engine-agnostic vault.** oh-my-claudecode and the wmux family are by definition tied to Claude Code. They can't add Codex/Gemini without rebuilding their core.
 - **Vault-as-benchmark.** A direct consequence of engine-agnostic. Nobody else can offer "compare models on your real spec" because nobody else is engine-neutral.
-- **Pre-implementation focus.** Everyone else is downstream of "the user knows what they want." mdoffice is upstream. Different layer in the stack. Cursor / Copilot users are mdoffice's downstream, not competition.
+- **Pre-implementation focus.** Everyone else is downstream of "the user knows what they want." ttukttak is upstream. Different layer in the stack. Cursor / Copilot users are ttukttak's downstream, not competition.
 - **One pane.** A philosophical commitment, not a missing feature. The whole point is that the human doesn't supervise N agents.
 
-**mdoffice's deliberate limits** (where we don't try to win):
+**ttukttak's deliberate limits** (where we don't try to win):
 - Not bigger than oh-my-claudecode on feature breadth.
 - No custom GUI / HUD. Terminal + markdown editor are the UI.
 - No agentic IDE positioning (Devin, OpenHands).
@@ -92,7 +92,7 @@ External review (second AI reviewer) and the user's responses:
 | "Sub-agent prompt quality is the real moat." | Agreed. v0.1's most important work item is tuning `vault/.claude/agents/*.md`. Done — see Architecture section. |
 | "50_assets promotion should be hybrid, not fully manual." | Agreed. v0.3 ships hybrid (Chief proposes promotions in `escalations.md`; user one-line approves). |
 | "Claude Code lock-in is a risk." | Reframed via insight #4. Lock-in becomes "first adapter," not a constraint. v0.2 adds Codex / Gemini. |
-| "AI-CEO mode dilutes the thesis." | Agreed for v0.1. Removed from v0.1 roadmap; kept as `mdoffice-autonomous` or v1.0+ in the longer arc. |
+| "AI-CEO mode dilutes the thesis." | Agreed for v0.1. Removed from v0.1 roadmap; kept as `ttukttak-autonomous` or v1.0+ in the longer arc. |
 | "Drop the multi-pane spawn." | Agreed. v0.1 spawns one pane (the Chief). Specialists are sub-agents, not panes. |
 
 ## Architecture
@@ -163,7 +163,7 @@ src/
     # linux.js                # v0.2+
 ```
 
-`bin/mdoffice.js` is just the argv dispatcher.
+`bin/ttukttak.js` is just the argv dispatcher.
 
 ### Pane layout
 
@@ -172,7 +172,7 @@ One pane. One window. Specialists are non-visual sub-agents. The user reads the 
 ```
 ┌─────────────────────────────┐
 │                             │
-│  mdoffice — chief (only)    │
+│  ttukttak — chief (only)    │
 │                             │
 └─────────────────────────────┘
 ```
@@ -191,7 +191,7 @@ One pane. One window. Specialists are non-visual sub-agents. The user reads the 
 ### v0.2 — multi-engine + npm publish
 - Codex CLI adapter (`AGENTS.md` convention)
 - Gemini CLI adapter
-- `mdoffice run --engines a,b,c` parallel mode → `runs/<engine>/` subtrees + auto comparison report
+- `ttukttak run --engines a,b,c` parallel mode → `runs/<engine>/` subtrees + auto comparison report
 - Linux spawn adapter
 - First npm publish
 
@@ -202,12 +202,12 @@ One pane. One window. Specialists are non-visual sub-agents. The user reads the 
 - Standard `task.md` sections
 
 ### v0.4+
-- Recipe hub: `@mdoffice/recipe-*`
+- Recipe hub: `@ttukttak/recipe-*`
 - Obsidian plugin
 - Agent-level engine mixing (one role on Claude, another on GPT)
 
 ### Deferred to a separate track
-- AI-CEO / autonomous mode → `mdoffice-autonomous` or v1.0+
+- AI-CEO / autonomous mode → `ttukttak-autonomous` or v1.0+
 - Self-improvement loop (Chief auto-auditing codebase)
 - Multi-office stacking
 
@@ -220,9 +220,9 @@ One pane. One window. Specialists are non-visual sub-agents. The user reads the 
 
 ## Dogfooding plan
 
-The single best next concrete step: dogfood mdoffice on a real spec.
+The single best next concrete step: dogfood ttukttak on a real spec.
 
-1. `mdoffice init mdoffice-vault --obsidian`
+1. `ttukttak init ttukttak-vault --obsidian`
 2. Drop a real spec — likely *"기획을 정확히 알기 위한 도구를 만들고 싶다 — v0.1 스코프를 더 좁히는 데 도움을 줘"* or one of the user's day-job specs.
 3. Let the office run end-to-end through Claude Code.
 4. Open the prototype HTML. Did it actually help? Where did it fail?
